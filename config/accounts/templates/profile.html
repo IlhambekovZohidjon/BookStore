@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Profil{% endblock title %}
+
+{% block content %}
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+  <main class="container profile-wrapper py-4 py-lg-5">
+    <section class="profile-card">
+      <!-- Profile cover -->
+      <header class="profile-cover">
+        <div class="cover-overlay"></div>
+        <div class="cover-top">
+          <span class="profile-status"><span></span> Active now</span>
+          <a href="{% url "logout" %}" class="btn btn-outline-danger btn-sm">Logout</a>
+        </div>
+
+        <div class="profile-heading">
+          <img
+            class="profile-avatar"
+            src="https://bootdey.com/img/Content/avatar/avatar1.png"
+            alt="Profile avatar"
+          >
+          <div class="profile-heading-text">
+            <h1>John Doe</h1>
+            <p class="username">@bootdey</p>
+            <p class="profile-role"><i class="bi bi-code-slash"></i> Website Developer · Programmer</p>
+          </div>
+          <div class="profile-actions">
+            <button class="btn btn-light follow-button" type="button" data-toggle-follow>
+              <i class="bi bi-person-plus"></i> <span>Follow</span>
+            </button>
+            <button class="btn btn-outline-light" type="button" id="messageButton">
+              <i class="bi bi-chat-dots"></i> Message
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation -->
+      <div class="profile-nav-wrap">
+        <nav class="nav profile-nav" aria-label="Profile sections" role="tablist">
+          <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile"
+                  type="button" role="tab" aria-controls="profile" aria-selected="true">
+            <i class="bi bi-person"></i><span>Profile</span>
+          </button>
+          <button class="nav-link" id="timeline-tab" data-bs-toggle="tab" data-bs-target="#timeline"
+                  type="button" role="tab" aria-controls="timeline" aria-selected="false">
+            <i class="bi bi-clock-history"></i><span>Timeline</span>
+          </button>
+          <button class="nav-link" id="photos-tab" data-bs-toggle="tab" data-bs-target="#photos"
+                  type="button" role="tab" aria-controls="photos" aria-selected="false">
+            <i class="bi bi-images"></i><span>Photos</span>
+          </button>
+          <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings"
+                  type="button" role="tab" aria-controls="settings" aria-selected="false">
+            <i class="bi bi-gear"></i><span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="tab-content profile-content">
+        <!-- PROFILE -->
+        <section class="tab-pane fade show active" id="profile" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">OVERVIEW</span>
+              <h2>About me</h2>
+            </div>
+            <button class="btn btn-outline-dark btn-sm" type="button" id="editProfileButton">
+              <i class="bi bi-pencil"></i> Edit profile
+            </button>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="info-card h-100">
+                <h3 class="card-title">Personal information</h3>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-envelope"></i></span><div><small>Email</small><a href="mailto:bootdey@bootdey.com">bootdey@bootdey.com</a></div></div>
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-globe"></i></span><div><small>Website</small><a href="https://bootdey.com" target="_blank" rel="noopener">bootdey.com</a></div></div>
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-briefcase"></i></span><div><small>Profession</small><strong>Web Designer / UI Designer</strong></div></div>
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-calendar3"></i></span><div><small>Joined</small><strong>July 24, 2010</strong></div></div>
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-heart"></i></span><div><small>Hobbies</small><strong>Reading, history, learning and web development</strong></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="info-card h-100">
+                <h3 class="card-title">Details</h3>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-geo-alt"></i></span><div><small>Location</small><strong>New York, USA</strong></div></div>
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-telephone"></i></span><div><small>Phone</small><strong>+1 (123) 456-5644</strong></div></div>
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-award"></i></span><div><small>Reputation</small><strong class="text-success">↑ 2,000 points</strong></div></div>
+                  <div class="info-row"><span class="info-icon"><i class="bi bi-star"></i></span><div><small>Rating</small><strong class="rating">★★★★★ <span>4.5/5</span></strong></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card skills-card mt-4">
+            <h3 class="card-title">Skills</h3>
+            <div class="skill-list">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>jQuery</span>
+              <span>AJAX</span><span>Python</span><span>Django</span><span>PHP</span>
+            </div>
+          </div>
+
+          <div class="stats-grid mt-4">
+            <article class="stat-card">
+              <div class="stat-icon purple"><i class="bi bi-people"></i></div>
+              <div><p>Followers</p><h3>46.2K</h3><small>People following you</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon blue"><i class="bi bi-person-check"></i></div>
+              <div><p>Following</p><h3>127</h3><small>Profiles you follow</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon orange"><i class="bi bi-bell"></i></div>
+              <div><p>Subscribers</p><h3>10.9K</h3><small>Your subscribers</small></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="tab-pane fade" id="timeline" role="tabpanel" aria-labelledby="timeline-tab" tabindex="0">
+          <div class="section-heading">
+            <div><span class="eyebrow">WHAT'S NEW</span><h2>Activity timeline</h2></div>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-marker"><i class="bi bi-house"></i></div>
+              <div class="timeline-date">Today <span>11:41 AM</span></div>
+              <div class="timeline-card">
+                <h3>Jeffrey Williams <span>posted a status update</span></h3>
+                <p>Welcome to my profile! I’m currently working on new web projects and exploring modern technologies.</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-marker marker-orange"><i class="bi bi-calendar-event"></i></div>
+              <div class="timeline-date">Today <span>08:12 AM</span></div>
+              <div class="timeline-card">
+                <h3>Job meeting</h3>
+                <p>You have a meeting at <strong>10:00 AM</strong> in the <strong>Meeting Room</strong>.</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-marker marker-green"><i class="bi bi-image"></i></div>
+              <div class="timeline-date">June 15, 2014 <span>02:10 AM</span></div>
+              <div class="timeline-card">
+                <h3>Larry Gardner <span>changed his profile picture</span></h3>
+                <p>Here is the new profile picture.</p>
+                <img class="timeline-photo" src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="Updated profile">
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PHOTOS -->
+        <section class="tab-pane fade" id="photos" role="tabpanel" aria-labelledby="photos-tab" tabindex="0">
+          <div class="section-heading">
+            <div><span class="eyebrow">GALLERY</span><h2>My photos</h2></div>
+            <span class="muted-label">Select a photo to preview</span>
+          </div>
+          <div class="photo-grid">
+            <button class="photo-item" type="button" data-photo="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500" alt="Workspace"></button>
+            <button class="photo-item" type="button" data-photo="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500" alt="Working at laptop"></button>
+            <button class="photo-item" type="button" data-photo="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=500" alt="Office"></button>
+            <button class="photo-item" type="button" data-photo="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500" alt="Teamwork"></button>
+            <button class="photo-item" type="button" data-photo="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500" alt="Modern office"></button>
+            <button class="photo-item" type="button" data-photo="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=500" alt="Meeting"></button>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="tab-pane fade" id="settings" role="tabpanel" aria-labelledby="settings-tab" tabindex="0">
+          <div class="section-heading">
+            <div><span class="eyebrow">PREFERENCES</span><h2>Account settings</h2></div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-intro"><h3>Notifications</h3><p>Choose which updates you want to receive.</p></div>
+            <label class="setting-row"><span><strong>Global notifications</strong><small>Receive important account updates</small></span><input class="form-check-input" type="checkbox" checked></label>
+            <label class="setting-row"><span><strong>Email notifications</strong><small>Get updates in your inbox</small></span><input class="form-check-input" type="checkbox" checked></label>
+            <label class="setting-row"><span><strong>Phone notifications</strong><small>Receive notifications on your phone</small></span><input class="form-check-input" type="checkbox"></label>
+            <label class="setting-row"><span><strong>Newsletter</strong><small>Occasional news and product updates</small></span><input class="form-check-input" type="checkbox"></label>
+            <div class="settings-footer"><span id="settingsMessage" aria-live="polite">Changes are applied on this demo page only.</span><button class="btn btn-dark" id="saveSettings" type="button">Save changes</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <p class="page-footer">© 2026 Profile Dashboard <span>Built with Bootstrap 5</span></p>
+  </main>
+
+  <!-- Photo preview modal -->
+  <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content photo-modal-content">
+        <button type="button" class="photo-modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+        <img id="modalPhoto" src="" alt="Photo preview">
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="profileToast" class="toast text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex"><div class="toast-body" id="toastMessage">Done</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+    </div>
+  </div>
+
+
+{% endblock %}

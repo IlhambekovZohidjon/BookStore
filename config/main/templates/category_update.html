@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Kategoriya tahrirlash{% endblock title %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/gemini_form.css' %}">
+
+<div class="gemini-form-wrapper">
+  <form method="post" enctype="multipart/form-data" class="gemini-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="gemini-actions">
+      <button type="submit" class="btn btn-success">Saqlash</button>
+      <a href="{% url 'categories' %}" class="btn btn-secondary">Bekor qilish</a>
+    </div>
+  </form>
+</div>
+{% endblock content %}

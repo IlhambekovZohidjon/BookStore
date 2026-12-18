@@ -1,0 +1,236 @@
+/* BOOK UPDATE CSS - START */
+
+.gemini-form {
+    max-width: 820px;
+    margin: 28px auto;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.gemini-form p {
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.gemini-form p > label:first-child {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #1e293b;
+}
+
+.gemini-form p input[type="checkbox"] + label {
+    display: inline;
+    font-weight: 500;
+    margin-left: 6px;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+.gemini-form p a {
+    color: #2563eb;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.gemini-form p a:hover {
+    text-decoration: underline;
+}
+
+.gemini-input,
+.gemini-select,
+.gemini-textarea,
+.gemini-datetime {
+    width: 100%;
+    padding: 10px 13px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.gemini-input:focus,
+.gemini-select:focus,
+.gemini-textarea:focus,
+.gemini-datetime:focus,
+.gemini-multi-select:focus {
+    background-color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.gemini-multi-select {
+    width: 100%;
+    padding: 8px;
+    font-size: 0.92rem;
+    color: #0f172a;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.gemini-multi-select option {
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+}
+
+.gemini-multi-select option:checked {
+    background: #2563eb linear-gradient(0deg, #2563eb 0%, #2563eb 100%);
+    color: #ffffff;
+}
+
+.gemini-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.gemini-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.gemini-file {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: #334155;
+    box-sizing: border-box;
+}
+
+.gemini-file::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.gemini-file::file-selector-button:hover {
+    background-color: #e2e8f0;
+}
+
+/* BOOK UPDATE CSS - FINISH */
+
+
+
+/* BOOK DELETE CSS - START */
+
+.gemini-delete-box {
+    max-width: 520px;
+    margin: 48px auto;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    text-align: center;
+}
+
+.gemini-delete-title {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.gemini-delete-text {
+    margin: 0 0 22px;
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+.gemini-delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.gemini-btn-yes,
+.gemini-btn-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.gemini-btn-yes {
+    color: #ffffff;
+    background-color: #198754;
+    border: 1px solid #198754;
+}
+
+.gemini-btn-yes:hover {
+    color: #ffffff;
+    background-color: #157347;
+    border-color: #146c43;
+}
+
+.gemini-btn-yes:focus-visible {
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.35);
+    outline: none;
+}
+
+.gemini-btn-no {
+    color: #ffffff;
+    background-color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.gemini-btn-no:hover {
+    color: #ffffff;
+    background-color: #bb2d3b;
+    border-color: #b02a37;
+}
+
+.gemini-btn-no:focus-visible {
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.35);
+    outline: none;
+}
+
+.gemini-form p input#book_image-clear_id {
+  width: 15px !important;
+  height: 15px !important;
+  margin: 0 4px 0 10px !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+}
+
+.gemini-form p label[for="book_image-clear_id"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+/* BOOK DELETE CSS - FINISH */

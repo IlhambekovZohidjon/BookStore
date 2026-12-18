@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static "css/login.css" %}">
+</head>
+<body>
+
+    <div class="wrapper">
+      <div class="title-text">
+        <div class="title login" style="font-size: 32px;">Kirish</div>
+        <div class="title signup" style="font-size: 32px;">Ro'yxatdan o'tish</div>
+      </div>
+      <div class="form-container">
+        <div class="slide-controls">
+          <input type="radio" name="slide" id="login" checked>
+          <input type="radio" name="slide" id="signup">
+          <label for="login" class="slide login" style="font-size: 16px;">Kirish</label>
+          <label for="signup" class="slide signup" style="font-size: 16px;">Ro'yxatdan o'tish</label>
+          <div class="slider-tab"></div>
+        </div>
+        <div class="form-inner">
+            
+          <form class="login" method='post'>
+            {% csrf_token %}
+            <div class="field">
+              <input type="text" name="username" placeholder="Foydalanuvchi nomi" required>
+            </div>
+            <div class="field">
+              <input type="password" name="password" placeholder="Parol" required>
+            </div>
+            <div class="pass-link"><a href="#">Parolni unutdingizmi?</a></div>
+            <div class="field btn">
+              <div class="btn-layer"></div>
+              <input type="submit" name='login' value="Kirish">
+            </div>
+            <div class="signup-link">A'zo emasmisiz? <a href="">Hozir ro'yxatdan o'ting</a></div>
+            {{error}}
+          </form>
+
+          <form class="signup" method='post'>
+            {% csrf_token %}
+            <div class="field">
+              <input type="text" name="username" placeholder="Foydalanuvchi nomi" required>
+            </div>
+            <div class="field">
+              <input type="password" name="password" placeholder="Parol" required>
+            </div>
+            <div class="field">
+              <input type="password" name="confirm_password" placeholder="Parolni tasdiqlash" required>
+            </div>
+            <div class="field btn">
+              <div class="btn-layer"></div>
+              <input type="submit" name='signup' value="Ro'yxatdan o'tish">
+            </div>
+            {{error}}
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static "js/login.js" %}"></script>
+</body>
+</html>

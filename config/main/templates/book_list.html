@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Books {% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    
+    <form method="get" class="row g-2 align-items-center mb-4">
+        <div class="col-md" >
+            <input type="search" name="search" value class="form-control" placeholder="Kitob nomi bo'yicha qidirish...">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Qidirish</button>
+        </div>
+        <div class="col-auto ms-md-auto">
+            <a href="{% url "book_add" %}" class="btn btn-success">+ Kitob qo'shish</a>
+        </div>
+    </form>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        {% for book in books %}
+            <div class="col">
+                {% comment %} <div class="card h-100 shadow-sm border border-secondary rounded-3 overflow-hidden"> {% endcomment %}
+                {% comment %} <div class="card h-100 shadow-sm border border-secondary-subtle rounded-3 overflow-hidden"> {% endcomment %}
+                <div class="card h-100 shadow-sm border border-3 border-secondary rounded-3 overflow-hidden">
+                    <img src="{{book.book_image}}" class="card-img-top" alt="not found" style="height: 220px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <h4 class="card-title fw-bold">ID: {{book.id}}</h4>
+                        <h5 class="card-title fw-bold">Nomi: {{book.book_name}}</h5>
+                        <h6 class="card-title text-muted">Muallif:
+                            {% for author in book.author.all %}
+                                <span>{{ author.auth_name }} {{ author.auth_last_name }},</span>
+                            {% empty %}
+                                <span>Muallif ko'rsatilmagan</span>
+                            {% endfor %}
+                        </h6/>
+                        <p class="card-text small text-secondary">Tavsif: {{book.book_desc}}</p>
+                        <p class="card-text small">Narx: {{book.book_price}}</p>
+                        <p class="card-text small mb-3">Sotuvda: {{book.book_is_active}}</p>
+                        <div class="mt-auto pt-2 border-top d-flex gap-2">
+                            <a href="{% url "book_detail" book.pk %}" class="btn btn-secondary">Batafsil</a>
+                            <a href="{% url "book_update" book.pk %}" class="btn btn-primary">Tahrirlash</a>
+                            <a href="{% url "book_delete" book.pk %}" class="btn btn-danger">O'chirish</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

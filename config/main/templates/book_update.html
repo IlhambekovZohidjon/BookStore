@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% comment %} <link rel="stylesheet" href="css"> {% endcomment %}
+
+{% block title %}Book Update{% endblock title %}
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data" class="gemini-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Saqlash</button>
+    <button type="button" onclick="history.back()" class="btn btn-secondary">Bekor qilish</button>
+</form>
+
+{% endblock content %} 

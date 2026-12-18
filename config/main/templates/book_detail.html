@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Book Detail {% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border border-secondary-subtle rounded-3 overflow-hidden">
+                <div class="card-body border-bottom">
+                    <h4 class="card-title fw-bold mb-1">Nomi: {{book.book_name}}</h4>
+                    <h6 class="card-title small text-muted mb-0">Slugi: ({{book.book_slug}})</h6>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item py-3">
+                        <strong>Muallif:</strong>
+                        {% for author in book.author.all %}
+                            <span>{{ author.auth_name }} {{ author.auth_last_name }},</span>
+                        {% empty %}
+                            <span>Muallif ko'rsatilmagan</span>
+                        {% endfor %}
+                    </li>
+                    <li class="list-group-item py-3">
+                        <strong>Tavsif:</strong>
+                        {% if book.book_desc %}
+                            {{book.book_desc}}
+                        {% else %}
+                            <span class="text-danger">Hech narsa yozilmagan</span>
+                        {% endif %}
+                    </li>
+                </ul>
+                <div class="card-footer bg-white d-flex gap-2 py-3">
+                    <button type="button" onclick="history.back()" class="btn btn-outline-secondary btn-sm"><-- Ortga</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
